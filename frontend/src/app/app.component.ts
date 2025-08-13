@@ -1,0 +1,21 @@
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { environment } from '../environments/environment';
+import { HttpClient } from '@angular/common/http';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss'
+})
+export class AppComponent
+{
+  title = 'frontend';
+
+  constructor(private http: HttpClient)
+  {
+    this.http.get(`${environment.apiUrl}/users`).subscribe((res)=>console.log(res));
+  }
+}

@@ -1,0 +1,11 @@
+{
+	"dev": {
+	  "driver": "pg",
+	  "host": "postgres",
+	  "port": 5432,
+	  "database": "mydb",
+	  "username": "postgres",
+	  "password": "postgres"
+	}
+  }
+  

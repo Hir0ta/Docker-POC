@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+    backend:
+        image: docker-backend
+        container_name: docker-backend
+        networks:
+            - my_network
+        ports:
+            - "8000:8000"
+        environment:
+            - DB_HOST=postgres
+            - DB_PORT=5432
+            - DB_USER=postgres
+            - DB_PASSWORD=postgres
+            - DB_NAME=mydb
+        depends_on:
+            - postgres
+
+    frontend:
+        image: docker-frontend
+        container_name: docker-frontend
+        networks:
+            - my_network
+        ports:
+            - "4500:80"
+
+    postgres:
+        image: postgres:15
+        container_name: postgres
+        restart: always
+        environment:
+            POSTGRES_DB: mydb
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        networks:
+            - my_network
+        ports:
+            - "5432:5432" # optional - csak ha akarod elérni kívülről is
+
+networks:
+    my_network:
+        driver: bridge
+
+volumes:
+    db_data:

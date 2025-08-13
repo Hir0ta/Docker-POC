@@ -1,0 +1,24 @@
+{
+	"name": "backend",
+	"version": "1.0.0",
+	"main": "index.js",
+	"scripts": {
+		"start": "node index.js",
+		"migrate": "set DATABASE_URL=postgres://postgres:postgres@postgres:5432/mydb && node-pg-migrate up",
+		"migrate:down": "node-pg-migrate down",
+		"migrate:create": "node-pg-migrate create"
+	},
+	"author": "Hir0ta",
+	"license": "MIT",
+	"description": "",
+	"dependencies": {
+		"cors": "^2.8.5",
+		"express": "^5.1.0",
+		"knex": "^3.1.0",
+		"node-pg-migrate": "^8.0.3",
+		"pg": "^8.16.3"
+	},
+	"devDependencies": {
+		"nodemon": "^3.1.10"
+	}
+}
